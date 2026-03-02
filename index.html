@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Du lịch Trung Quốc</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background: white;
+            width: 500px;
+            max-width: 90%;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            animation: popup 0.3s ease;
+        }
+
+        @keyframes popup {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 28px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-detail {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-detail:hover {
+            background: #b71c1c;
+        }
+
+        /* ===== SLIDER ===== */
+        .banner {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        /* ===== FOOTER 3 HÀNG ===== */
+        .footer {
+            background: #222;
+            color: white;
+            padding: 25px 10px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .footer-row {
+            margin: 10px 0;
+        }
+
+        .footer-row span,
+        .footer-row a {
+            margin: 0 12px;
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-row a:hover {
+            color: orange;
+        }
+
+        .footer-copy {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #aaa;
+            border-top: 1px solid #444;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="logo">
+        <span class="happy">HAPPY</span>
+        <span class="academy">Travel</span>
+    </div>
+
+    <nav class="menu">
+        <a href="#">Trang chủ</a>
+        <a href="#">Địa điểm</a>
+        <a href="#">Tour</a>
+        <a href="#">Liên hệ</a>
+    </nav>
+
+    <div class="search-box">
+        <input type="text" placeholder="Tìm địa điểm...">
+        <button class="search-btn">
+            <svg viewBox="0 0 640 640">
+                <path fill="white" d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272z"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<section class="banner">
+    <img id="bannerImg" src="images/china3.jpg" alt="Banner Trung Quốc">
+    <div class="banner-text">
+        <h1>Khám phá Trung Quốc</h1>
+        <p>Hành trình đến đất nước tỷ dân</p>
+    </div>
+</section>
+
+<section class="places">
+    <h2>Địa điểm nổi bật</h2>
+
+    <div class="place-list">
+
+        <div class="card">
+            <img src="images/course1.jpg" alt="Bắc Kinh">
+            <h3>Bắc Kinh</h3>
+            <p>Thủ đô nghìn năm lịch sử của Trung Quốc.</p>
+            <button class="btn-detail" onclick="openModal('beijing')">Xem thêm</button>
+        </div>
+
+        <div class="card">
+            <img src="images/course2.jpg" alt="Thượng Hải">
+            <h3>Thượng Hải</h3>
+            <p>Thành phố hiện đại bậc nhất Trung Quốc.</p>
+            <button class="btn-detail" onclick="openModal('shanghai')">Xem thêm</button>
+        </div>
+
+        <div class="card">
+            <img src="images/hangchau1.jpg" alt="Hàng Châu">
+            <h3>Hàng Châu</h3>
+            <p>Thiên đường hạ giới với Tây Hồ thơ mộng.</p>
+            <button class="btn-detail" onclick="openModal('hangzhou')">Xem thêm</button>
+        </div>
+
+        <div class="card">
+            <img src="images/tancuong.jpg" alt="Tân Cương">
+            <h3>Tân Cương</h3>
+            <p>Vùng đất hoang sơ với sa mạc và thảo nguyên hùng vĩ.</p>
+            <button class="btn-detail" onclick="openModal('tancuong')">Xem thêm</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== MODAL ===== -->
+<div id="tourModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <img id="modalImg" src="" style="width:100%; border-radius:10px; margin:15px 0;">
+        <ul id="modalList"></ul>
+        <h3 id="modalPrice" style="color:#c62828;"></h3>
+    </div>
+</div>
+
+<!-- ===== FOOTER MỚI ===== -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-row">
+            <span>📞 Hotline: 0909 123 456</span>
+            <span>📧 Email: happytravel@gmail.com</span>
+            <span>📍 Địa chỉ: Hà Nội, Việt Nam</span>
+        </div>
+
+        <div class="footer-row">
+            <a href="#">Trang chủ</a>
+            <a href="#">Địa điểm</a>
+            <a href="#">Tour</a>
+            <a href="#">Liên hệ</a>
+        </div>
+
+        <div class="footer-row">
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+            <a href="#">YouTube</a>
+        </div>
+
+        <div class="footer-copy">
+            © 2026 Du lịch Trung Quốc | Designed by HAPPY
+        </div>
+
+    </div>
+</footer>
+
+<script>
+/* (giữ nguyên JS của bạn) */
+</script>
+
+</body>
+</html>
